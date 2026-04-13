@@ -27,7 +27,7 @@ func main() {
 	dbHost := os.Getenv("DB_HOST")
 	dbPort := os.Getenv("DB_PORT")
 	dbName := os.Getenv("DB_NAME")
-	dbConnectionString := fmt.Sprintf("postgres://%s:%s@%s:%s/%s?sslmode=disable", dbUser, dbPassword, dbHost, dbPort, dbName)
+	dbConnectionString := fmt.Sprintf("postgres://%s:%s@%s:%s/%s?", dbUser, dbPassword, dbHost, dbPort, dbName)
 	migrateConnectionString := dbConnectionString + "&x-migrations-table=voting_schema_migrations"
 	runMigrations(migrateConnectionString)
 
